@@ -213,7 +213,7 @@ class AiMedicalService {
       debugPrint(raw);
       
       // Since responseMimeType is application/json, `raw` is pure JSON.
-      // We just trim any markdown in case Gemini ignores the mimeType directive.
+      // We just trim any markdown in case the API ignores the mimeType directive.
       final jsonStr = raw.replaceAll('```json', '').replaceAll('```', '').trim();
       
       final json = jsonDecode(jsonStr);
