@@ -1,0 +1,67 @@
+name: mediai
+description: MediAI Pro - Your intelligent health companion
+publish_to: 'none'
+version: 2.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+
+  # Navigation
+  go_router: ^14.2.0
+
+  # Database
+  drift: ^2.20.3
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Networking
+  http: ^1.2.2
+
+  # UI / Typography
+  google_fonts: ^6.2.1
+  lottie: ^3.1.0
+  fl_chart: ^0.68.0
+  shimmer: ^3.0.0
+
+  # Storage
+  shared_preferences: ^2.3.2
+
+  # Notifications
+  flutter_local_notifications: ^17.2.3
+
+  # Sharing
+  share_plus: ^10.0.2
+
+  # Image picker
+  image_picker: ^1.1.2
+
+  # URL Launcher (emergency calls)
+  url_launcher: ^6.3.0
+
+  # Internationalization
+  intl: ^0.20.2
+  firebase_core: ^4.6.0
+  firebase_auth: ^6.3.0
+  cloud_firestore: ^6.2.0
+  timezone: ^0.9.4
+  flutter_timezone: ^5.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  drift_dev: ^2.20.3
+  build_runner: ^2.4.13
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  fonts: []
