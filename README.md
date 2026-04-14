@@ -1,85 +1,71 @@
-# MediAI — Médecin IA
+# MediAI Pro — Votre Compagnon Santé Intelligent
 
 ![MediAI Banner](assets/images/splash_logo.png)
 
-MediAI est une application mobile de pré-diagnostic médical alimentée par l'intelligence artificielle (Claude API d'Anthropic). L'utilisateur décrit ses symptômes, et l'IA les analyse pour retourner une évaluation structurée incluant un niveau d'urgence, des causes possibles, et des recommandations.
+MediAI Pro est une application mobile de santé avancée qui utilise l'intelligence artificielle (Groq Llama 3.3) pour fournir des analyses de symptômes précises et des conseils médicaux personnalisés. L'utilisateur décrit ses maux, et l'IA génère un rapport structuré incluant l'urgence, les causes possibles et les recommandations.
 
-> ⚠️ **Avertissement** : Cette application ne remplace en aucun cas l'avis d'un professionnel de la santé. En cas d'urgence, contactez immédiatement les secours.
+> [!WARNING]
+> **Avertissement** : Cette application est un outil de pré-diagnostic et ne remplace en aucun cas l'avis d'un professionnel de la santé. En cas d'urgence, contactez immédiatement le 15 ou le 112.
 
 ## 📱 Fonctionnalités Principales
 
-- **Évaluation des symptômes par l'IA** : Analyse instantanée des symptômes via l'API Claude 3.5 Sonnet.
-- **Niveau d'Urgence** : Indication claire du niveau d'urgence (Faible, Modéré, Élevé).
-- **Historique Local** : Sauvegarde hors-ligne sécurisée des consultations grâce à Drift (SQLite).
-- **Multilingue** : Support complet du Français, de l'Anglais, et de l'Arabe (RTL).
-- **Thème Personnalisable** : Prise en charge des thèmes Clair et Sombre.
+- **Analyse de symptômes par l'IA** : Analyse instantanée via l'API Groq (Llama 3.3 70b).
+- **Chatbot Dr. MediAI** : Discussion interactive pour poser vos questions de santé.
+- **Score Santé Quotidien** : Suivi de vos habitudes (sommeil, stress, hydratation).
+- **Rappels de Médicaments** : Notifications locales pour ne plus oublier vos traitements.
+- **Historique Sécurisé** : Sauvegarde locale (Drift/SQLite) et Cloud (Firebase) de vos consultations.
+- **Multilingue** : Support complet du Français, Anglais et Arabe.
+- **Thème Premium** : Design moderne avec modes Clair et Sombre.
 
 ## 🛠 Stack Technique
 
-- **Framework** : Flutter 3.5+ (Dart avec Null Safety)
-- **State Management** : `flutter_riverpod` (^2.5.0)
-- **Navigation** : `go_router` (^13.0.0)
-- **Base de Données Locale** : `drift` (^2.18.0) avec SQLite
-- **Réseau / API** : `dio` (^5.4.0)
-- **Variables d'environnement** : `flutter_dotenv` (^5.1.0)
-- **Animations** : `lottie` (^3.1.0)
+- **Framework** : Flutter 3.5+
+- **Gestion d'État** : `flutter_riverpod`
+- **Navigation** : `go_router`
+- **Base de Données Locale** : `drift` (SQLite)
+- **Services Cloud** : `Firebase` (Auth, Firestore)
+- **Réseau / API** : `http`
+- **Inférence IA** : `Groq API` (Llama 3.3)
+- **Animations** : `lottie`
 
-## 🏗 Architecture du Projet
+## 🏗 Architecture
 
-L'application suit les principes de la **Clean Architecture** mixée avec l'approche "Feature-first" pour une meilleure scalabilité :
-
-```
-lib/
-├── main.dart
-├── app.dart
-├── core/               # Configurations globales (Routeur, Thème, Exceptions, Utils)
-├── features/           # Fonctionnalités cloisonnées (Splash, Home, Consultation, History, Profile)
-├── shared/             # Code réutilisable par plusieurs features (Widgets, Providers utiles)
-└── l10n/               # Fichiers de traduction (.arb)
-```
+Le projet suit les principes de la **Clean Architecture** organisée par fonctionnalités (**Feature-first**) pour garantir une maintenance et une scalabilité optimales.
 
 ## 🚀 Installation & Lancement
 
 ### Prérequis
-- Flutter 3.5 ou supérieur
-- Un appareil physique ou un émulateur iOS/Android
-- Une clé API [Anthropic Claude](https://console.anthropic.com/)
+- Flutter SDK (version 3.38.4 ou supérieure)
+- Un compte Firebase configuré
+- Une clé API [Groq](https://console.groq.com/)
 
 ### Étapes d'installation
 
-1. **Cloner le repository** :
+1. **Clonage du projet** :
    ```bash
-   git clone <repo_url>
+   git clone https://github.com/SalimYounes/mediai
    cd mediai
    ```
 
-2. **Installer les dépendances** :
+2. **Installation des dépendances** :
    ```bash
    flutter pub get
    ```
 
-3. **Générer le code (Drift et Localizations)** :
+3. **Configuration des secrets (Clés API)** :
+   Afin de protéger vos clés, elles sont ignorées par Git. Vous devez les configurer manuellement :
+   - Copiez `lib/core/config/api_keys.dart.example` vers `lib/core/config/api_keys.dart` et insérez votre clé Groq.
+   - Placez votre fichier `google-services.json` (téléchargé depuis la console Firebase) dans `android/app/`. Utilisez `google-services.json.example` comme modèle si besoin.
+
+4. **Génération de code** :
    ```bash
    dart run build_runner build --delete-conflicting-outputs
    ```
 
-4. **Configurer la clé API** :
-   Créez un fichier `.env` à la racine du projet et ajoutez votre clé API Anthropic :
-   ```env
-   CLAUDE_API_KEY=votre_cle_api_ici
-   ```
-
-5. **Lancer l'application** :
+5. **Exécution** :
    ```bash
    flutter run
    ```
 
-## 🔑 Obtenir une clé API Anthropic
-
-1. Rendez-vous sur la [Console Anthropic](https://console.anthropic.com/).
-2. Créez un compte ou connectez-vous.
-3. Allez dans la section `API Keys` et générez une nouvelle clé secrète.
-4. Copiez cette clé et placez-la dans votre fichier `.env`.
-
-
-<!-- Test Git -->
+---
+*Projet développé avec passion pour une santé plus accessible.*
