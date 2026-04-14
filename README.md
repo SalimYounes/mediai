@@ -80,3 +80,6 @@ lib/
 2. Créez un compte ou connectez-vous.
 3. Allez dans la section `API Keys` et générez une nouvelle clé secrète.
 4. Copiez cette clé et placez-la dans votre fichier `.env`.
+
+
+<!-- Test Git -->
