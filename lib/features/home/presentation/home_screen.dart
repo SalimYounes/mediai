@@ -12,6 +12,7 @@ import 'package:mediai/shared/widgets/urgency_badge.dart';
 import 'package:mediai/features/health_score/providers/health_score_provider.dart';
 import 'package:mediai/features/consultation/domain/models/consultation_model.dart';
 import 'package:mediai/shared/widgets/animations.dart';
+import 'package:mediai/features/weight/providers/weight_provider.dart';
 
 class WaveHeaderClipper extends CustomClipper<Path> {
   @override
@@ -220,6 +221,13 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+
+                const SizedBox(height: 24),
+
+                // Weight Tracking shortcut card
+                _buildSectionTitle(context, 'Suivi Poids & IMC'),
+                const SizedBox(height: 12),
+                const _WeightTrackingCard(),
 
                 const SizedBox(height: 32),
 
@@ -547,6 +555,172 @@ class _RecentItemCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+// ── Weight Tracking shortcut card ─────────────────────────────────────────────
+class _WeightTrackingCard extends ConsumerWidget {
+  const _WeightTrackingCard();
+
+  Color _bmiColor(double bmi) {
+    if (bmi < 18.5) return const Color(0xFF3B82F6);
+    if (bmi < 25.0) return const Color(0xFF22C55E);
+    if (bmi < 30.0) return const Color(0xFFF97316);
+    return const Color(0xFFEF4444);
+  }
+
+  String _bmiLabel(double bmi) {
+    if (bmi < 18.5) return 'Insuffisant';
+    if (bmi < 25.0) return 'Normal';
+    if (bmi < 30.0) return 'Surpoids';
+    return 'Obèse';
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final todayEntry = ref.watch(todayWeightEntryProvider);
+    final goalAsync = ref.watch(weightGoalProvider);
+    final goal = goalAsync.valueOrNull;
+
+    if (todayEntry == null) {
+      // No entry today — prompt
+      return PremiumCard(
+        onTap: () => context.push('/weight'),
+        padding: EdgeInsets.zero,
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF0D7377), Color(0xFF0AB5B5)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          padding: const EdgeInsets.all(18),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(Icons.monitor_weight_rounded,
+                    color: Colors.white, size: 28),
+              ),
+              const SizedBox(width: 16),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Enregistrez votre poids du jour',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      'Tapez pour ouvrir le suivi poids',
+                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.add_rounded,
+                    color: Colors.white, size: 22),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    // Has today's entry
+    final bmiColor = _bmiColor(todayEntry.bmi);
+    final progress = goal?.progressFraction(todayEntry.weight) ?? 0.0;
+
+    return PremiumCard(
+      onTap: () => context.push('/weight'),
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xFF0D7377).withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(Icons.monitor_weight_rounded,
+                color: Color(0xFF0D7377), size: 28),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${todayEntry.weight.toStringAsFixed(1)} kg',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 20,
+                      color: Color(0xFF1C2B2B)),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: bmiColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        'IMC ${todayEntry.bmi.toStringAsFixed(1)} · ${_bmiLabel(todayEntry.bmi)}',
+                        style: TextStyle(
+                            color: bmiColor,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+                if (goal != null) ...[
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      minHeight: 6,
+                      backgroundColor:
+                          const Color(0xFF0D7377).withValues(alpha: 0.1),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                          Color(0xFF0D7377)),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${(progress * 100).round()}% vers l\'objectif',
+                    style: const TextStyle(
+                        fontSize: 11, color: Color(0xFF546E7A)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded,
+              color: Color(0xFF0D7377), size: 20),
+        ],
       ),
     );
   }

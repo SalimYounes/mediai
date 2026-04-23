@@ -18,3 +18,6 @@ export '../features/consultation/providers/consultation_provider.dart'
         historyProvider,
         recentConsultationsProvider,
         databaseProvider;
+
+// Weight & BMI Tracking
+export '../features/weight/providers/weight_provider.dart';

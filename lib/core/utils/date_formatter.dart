@@ -67,8 +67,7 @@ class DateFormatter {
   /// e.g. "Bonjour" / "Bonsoir" based on time
   static String greeting() {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Bonjour';
-    if (h < 18) return 'Bonsoir';
-    return 'Bonne soirée';
+    if (h < 18) return 'Bonjour';
+    return 'Bonsoir';
   }
 }

@@ -131,6 +131,22 @@ Dans cette section, nous explorons les fichiers "moteurs" de l'application : ceu
 
 ---
 
+### 📁 Suivi Poids & IMC (`lib/features/weight/`)
+
+#### 📄 [weight_service.dart](file:///c:/Users/MSI/Desktop/mediai/lib/features/weight/data/weight_service.dart) & [weight_ai_service.dart](file:///c:/Users/MSI/Desktop/mediai/lib/features/weight/data/weight_ai_service.dart)
+*   **Rôle** : Gérer l'historique de votre poids et l'analyse intelligente.
+*   **Action** : Sauvegarde de manière synchronisée vos entrées dans Firestore et communique avec l'IA Groq pour fournir des conseils nutritionnels personnalisés.
+
+#### 📄 [weight_provider.dart](file:///c:/Users/MSI/Desktop/mediai/lib/features/weight/providers/weight_provider.dart)
+*   **Rôle** : Le coordinateur des données pondérales.
+*   **Détails** : Gère la synchronisation bidirectionnelle (si vous changez votre poids ici, le profil se met à jour, et vice versa). Il s'occupe également du calcul en direct de l'IMC et du déclenchement des confettis quand vous franchissez un palier !
+
+#### 📄 [weight_screen.dart](file:///c:/Users/MSI/Desktop/mediai/lib/features/weight/presentation/weight_screen.dart) & Onglets
+*   **Rôle** : Moniteur de suivi interactif.
+*   **Visuel** : Utilise 3 onglets fluides. On y trouve un carrousel 3D dynamique pour le poids, une jauge colorée d'IMC en temps réel, et un graphique d'évolution (`fl_chart`) qui compare votre progression avec votre ligne d'objectif fixée.
+
+---
+
 ### 📁 Profil & Historique (`lib/features/profile/` & `lib/features/history/`)
 
 #### 📄 [profile_provider.dart](file:///c:/Users/MSI/Desktop/mediai/lib/features/profile/providers/profile_provider.dart)

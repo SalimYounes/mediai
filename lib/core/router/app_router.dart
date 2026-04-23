@@ -21,6 +21,7 @@ import 'package:mediai/features/emergency/presentation/emergency_screen.dart';
 import 'package:mediai/features/settings/presentation/settings_screen.dart';
 import 'package:mediai/features/reminders/presentation/reminders_screen.dart';
 import 'package:mediai/features/health_score/presentation/health_score_screen.dart';
+import 'package:mediai/features/weight/presentation/weight_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -157,6 +158,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: '/health_score',
             builder: (BuildContext context, GoRouterState state) =>
                 const HealthScoreScreen(),
+          ),
+          GoRoute(
+            path: '/weight',
+            builder: (BuildContext context, GoRouterState state) =>
+                const WeightScreen(),
           ),
         ],
       ),

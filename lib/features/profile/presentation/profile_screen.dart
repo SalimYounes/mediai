@@ -7,6 +7,9 @@ import 'package:mediai/core/theme/app_sizes.dart';
 import 'package:mediai/features/profile/providers/profile_provider.dart';
 import 'package:mediai/shared/widgets/primary_gradient_button.dart';
 import 'package:mediai/shared/widgets/glass_card.dart';
+import 'package:mediai/features/auth/providers/auth_provider.dart';
+import 'package:mediai/features/weight/data/weight_service.dart';
+import 'package:mediai/features/weight/domain/models/weight_entry.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -88,6 +91,26 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       emergencyContact: _emergencyNameCtrl.text.trim(),
       emergencyPhone: _emergencyPhoneCtrl.text.trim(),
     );
+    
+    // Sync to weight tracker if weight changed
+    final oldWeight = ref.read(profileProvider).weight;
+    final newWeight = double.tryParse(_weightCtrl.text);
+    if (newWeight != null && newWeight != oldWeight) {
+      final uid = ref.read(authStateProvider).valueOrNull?.uid;
+      if (uid != null) {
+        final newHeight = double.tryParse(_heightCtrl.text) ?? 170.0;
+        final h = newHeight / 100;
+        final bmi = newWeight / (h * h);
+        final now = DateTime.now();
+        final today = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+        
+        await WeightService.instance.saveEntry(
+          uid,
+          WeightEntry(date: today, weight: newWeight, bmi: bmi),
+        );
+      }
+    }
+
     if (mounted) setState(() { _saving = false; _editing = false; });
   }
 

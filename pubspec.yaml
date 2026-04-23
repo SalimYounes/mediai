@@ -41,6 +41,9 @@ dependencies:
   # Sharing
   share_plus: ^10.0.2
 
+  # Confetti (weight milestone celebrations)
+  confetti: ^0.7.0
+
   # Image picker
   image_picker: ^1.1.2
 

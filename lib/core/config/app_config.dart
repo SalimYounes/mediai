@@ -1,4 +1,4 @@
-import 'api_keys.dart';
+import 'package:mediai/core/config/api_keys.dart';
 
 /// Centralizes all app-level configuration constants.
 /// Never put API keys in version control — in a real product use a CI secret.
